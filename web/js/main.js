@@ -21,14 +21,13 @@ import * as session from './ui/session.js';
 import * as profileTarget from './views/profile-target.js';
 import * as calendar from './views/calendar.js';
 import * as theme from './ui/theme.js';
-import * as sourceOverlay from './ui/source-overlay.js';
 import * as badges from './ui/badges.js';
 import { COLLECTOR, detectCollector } from './desktop/collect.js';
 import { $, setStatus } from './lib/dom.js';
 
 // 순서가 의미 있는 곳: period(기본 기간 7일) · filters · peak(기준 옵션) 이 먼저 값을 채우고 session 이 지난번 값으로 덮어씀
 for (const m of [charts, airports, datasets, update, settings, airportSearch, overview, period, peak, run, filters, profile,
-  airportMap, library, desktopWindow, home, nav, mix, session, profileTarget, calendar, theme, sourceOverlay, badges]) m.init();
+  airportMap, library, desktopWindow, home, nav, mix, session, profileTarget, calendar, theme, badges]) m.init();
 
 const bootDone = () => { $('bootOverlay').hidden = true; };
 setTimeout(bootDone, 15000);

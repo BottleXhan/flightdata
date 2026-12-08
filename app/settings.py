@@ -10,7 +10,6 @@ import fetch_flights as ff
 # 설정·항공기 DB·app_data 를 두는 폴더 = exe 폴더 (개발 실행이면 저장소 폴더). 미리보기·시험에서는 바꿔 씀
 APP_DIR = ff.APP_DIR
 SETTINGS_NAME = "fetch_settings.json"                      # 명령창 버전(fetch_flights)과 같은 파일
-WEB_URL = "https://claude.ai/artifact/HUBvzfeuXAMq794VBkYPn5"
 # 예전 기본 저장 폴더(문서\OpenSky_CSV) — 설정에 자동으로 저장돼 있던 것이면 새 기본값으로 바꿔 씀
 OLD_DEFAULTS = {os.path.normcase(os.path.abspath(os.path.join(os.path.expanduser("~"), *x, "OpenSky_CSV")))
                 for x in (("Documents",), ("OneDrive", "Documents"), ("OneDrive", "문서"), ("문서",))}

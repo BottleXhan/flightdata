@@ -39,12 +39,11 @@ export function renderSplit(res) {
 }
 
 const METHOD_ORDER = ['icao_peak', 'icao_busy', 'nth_hour', 'adpm', 'iata_sbd', 'pct_day', 'pct5', 'abs_peak'];
-const SRC_OF = { icao_peak: 'src-peak', icao_busy: 'src-busy', nth_hour: 'src-343', adpm: 'src-344', iata_sbd: 'src-344', pct_day: 'src-343', pct5: 'src-343', abs_peak: 'src-abs' };
 
 export function renderMethodTable(res, selId) {
   $('methodTable').innerHTML = `<thead><tr><th>산정 기준</th><th>근거</th><th>첨두 시간대</th>
     <th class="num">합계</th><th class="num">도착</th><th class="num">출발</th><th class="num">설계일 총운항</th><th class="num">첨두 집중률</th><th class="num">연간 운항 대비</th></tr></thead><tbody>` +
-    [...res.methods].sort((x, y) => METHOD_ORDER.indexOf(x.id) - METHOD_ORDER.indexOf(y.id)).map(m => `<tr class="${m.id === selId ? 'hl' : ''}"${m.id === 'abs_peak' ? ' style="color:var(--text-muted)" title="계획 기준으로 쓰지 않는 참고값 (§3.4.2, Section II §1.2.5)"' : ''}><td>${esc(m.name)}${m.id === selId ? ' <span class="badge">선택</span>' : ''} <a href="icao-source.html#${SRC_OF[m.id]}" class="text-xs" style="color:var(--accent)">원문</a></td>
+    [...res.methods].sort((x, y) => METHOD_ORDER.indexOf(x.id) - METHOD_ORDER.indexOf(y.id)).map(m => `<tr class="${m.id === selId ? 'hl' : ''}"${m.id === 'abs_peak' ? ' style="color:var(--text-muted)" title="계획 기준으로 쓰지 않는 참고값 (§3.4.2, Section II §1.2.5)"' : ''}><td>${esc(m.name)}${m.id === selId ? ' <span class="badge">선택</span>' : ''}</td>
       <td class="secondary">${esc(m.basis)}</td><td>${esc(m.when)}</td>
       <td class="num"><b>${fmtN(m.v)}</b></td><td class="num">${fmtN(m.arr)}</td><td class="num">${fmtN(m.dep)}</td>
       <td class="num">${fmtN(m.dayTotal, 0)}</td><td class="num">${fmtPct(m.conc)}</td><td class="num">${m.annualRatio == null ? '–' : (m.annualRatio * 100).toFixed(3) + '%'}</td></tr>`).join('') + '</tbody>';

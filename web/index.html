@@ -110,7 +110,6 @@
       <p class="mt-1"><b class="secondary">인천 외 국내 공항:</b> 한국공항공사, 항공기 운항 스케줄 정보 (공공데이터포털 15158949) — 계획 운항(결항·부정기편 미반영). <b class="secondary">김포 운항 실적·기종:</b> 한국공항공사, 항공기 운항정보 (재난안전데이터공유플랫폼 DSSP-IF-00052) — 김포공항만, 2024년부터.</p>
       <p class="mt-1">OpenSky 데이터는 ADS-B로 추정한 값이며 공항 운항 스케줄·지연 정보가 아닙니다. 계획 목적으로는 공항 공식 통계와 대조하세요.</p>
       <p class="mt-1"><b class="secondary">항공사 이름·나라:</b> OpenFlights (<a href="https://openflights.org/data">openflights.org/data</a>, ODbL 1.0) · <b class="secondary">기종 제원·ICAO 등급:</b> FAA Aircraft Characteristics Database (<a href="https://www.faa.gov/airports/engineering/aircraft_char_database">faa.gov</a>, 2024-10) · <b class="secondary">국기:</b> flag-icons (MIT) · <b class="secondary">항공사 로고:</b> pics.avs.io (화면에 표시할 때 받음, 각 항공사의 상표)</p>
-          <p style="margin-top:6px"><a href="icao-source.html" style="color:var(--accent)">참고: ICAO Doc 9184 원문 보기 →</a></p>
             </div>
           </details>
         </div>
@@ -520,7 +519,6 @@
       </div>
       <div class="flex flex-wrap gap-2">
         <button id="demoBtn" class="btn" type="button">데모 실행</button>
-        <a href="icao-source.html" class="btn" style="text-decoration:none" hidden>ICAO 원문 보기</a>
       </div>
     </section>
 
@@ -890,7 +888,7 @@
         <div class="panel">
           <h3 class="panel-title">첨두 비율 (연간 → 월 → 일 → 시간)</h3>
           <p class="panel-desc">연간 운항에서 피크 월, 피크 월 평균일, 첨두일, 설계 첨두시간으로 좁혀 가는 비율입니다.
-            <a href="icao-source.html#src-384">§3.8.4</a>는 연간 예측에 바쁜 달 비율(busy month ratio)과 첨두시간 비율(peak hour ratio)을 적용해 첨두 기간 예측을 도출한다고 합니다.
+            §3.8.4는 연간 예측에 바쁜 달 비율(busy month ratio)과 첨두시간 비율(peak hour ratio)을 적용해 첨두 기간 예측을 도출한다고 합니다.
             단계 구성은 이 도구가 정한 것이며, 연간 운항은 기간 일평균 × 365 환산값입니다.</p>
           <p class="text-xs secondary mt-3" id="ratioNote"></p>
           <div class="overflow-x-auto mt-3"><table class="data" id="ratioChain"></table></div>
@@ -898,9 +896,9 @@
 
         <div class="panel">
           <h3 class="panel-title">처리능력 비교 · 미래 첨두 예측</h3>
-          <p class="panel-desc">설계 첨두시간 수요를 시간당 처리능력과 비교하고(<a href="icao-source.html#src-capacity">Hourly airport capacity</a>, <a href="icao-source.html#src-saturation">Saturation</a>),
-            첨두시간 비율로 미래 첨두를 예측합니다(<a href="icao-source.html#src-384">§3.8.4</a>). 예측 기간은 보통 5·10·20년(<a href="icao-source.html#src-249">Section I §2.4.9</a>)이며,
-            주의 기준에 닿는 해는 다음 개발 단계를 시작할 처리 용량 트리거(<a href="icao-source.html#src-2811">§2.8.11</a>)로 볼 수 있습니다.</p>
+          <p class="panel-desc">설계 첨두시간 수요를 시간당 처리능력과 비교하고(Hourly airport capacity, Saturation),
+            첨두시간 비율로 미래 첨두를 예측합니다(§3.8.4). 예측 기간은 보통 5·10·20년(Section I §2.4.9)이며,
+            주의 기준에 닿는 해는 다음 개발 단계를 시작할 처리 용량 트리거(§2.8.11)로 볼 수 있습니다.</p>
           <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 mt-4">
             <div>
               <label class="lbl" for="capTotal">시간당 처리능력 (편)</label>
@@ -969,9 +967,6 @@
   <div class="flex gap-2" style="justify-content:flex-end"><button id="updLater" class="btn" type="button">나중에</button><button id="updGo" class="btn btn-primary" type="button">업데이트</button></div>
 </div></div>
 <div id="bootOverlay" class="boot" role="status" aria-live="polite"><div class="boot-card"><span class="boot-spin" aria-hidden="true"></span><b>FlightData 준비 중…</b><span>잠시 기다려 주십시오</span></div></div>
-<div id="srcOverlay" hidden style="position:fixed;inset:0;z-index:200;background:var(--bg)">
-  <iframe id="srcFrame" title="ICAO 원문" style="width:100%;height:100%;border:0;display:block"></iframe>
-</div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

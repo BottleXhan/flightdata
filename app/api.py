@@ -99,12 +99,6 @@ def collected_csv(srv, q, rest):
         return text(404, "not found")
 
 
-@get("/icao-source.html")
-def icao_source(srv, q):
-    """ICAO 원문 페이지(저작권 문서 번역)는 exe 에 넣지 않으므로 웹 링크로."""
-    return Reply(302, b"", headers={"Location": settings.WEB_URL})
-
-
 # ---------- 로그인 ----------
 
 @get("/api/pwsaved")
